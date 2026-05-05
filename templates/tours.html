@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>Tours</h1>
+  {% if g.role == 'admin' %}
+    <a class="btn btn-primary" href="{{ url_for('tour_create') }}">+ New Tour</a>
+  {% endif %}
+</div>
+
+{% if g.role == 'admin' %}
+<div class="card card-body mb-3">
+  <form method="post" action="{{ url_for('tour_create') }}">
+    <div class="row g-2">
+      <div class="col-md-3">
+        <select class="form-select" name="site_id" required>
+          <option value="">Select site...</option>
+          {% for s in site_opts %}<option value="{{ s.site_id }}">{{ s.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3"><input class="form-control" name="tour_name" placeholder="Tour name" required></div>
+      <div class="col-md-2"><input class="form-control" type="number" step="0.01" name="price" placeholder="Price" required></div>
+      <div class="col-md-4"><input class="form-control" name="available_dates" placeholder="e.g. 2025-09-01, 2025-09-06"></div>
+    </div>
+    <div class="mt-2"><button class="btn btn-success">Create</button></div>
+  </form>
+</div>
+{% endif %}
+
+<table class="table table-striped bg-white">
+  <thead><tr><th>ID</th><th>Site</th><th>Tour</th><th>Price</th><th>Dates</th><th style="width:160px;"></th></tr></thead>
+  <tbody>
+  {% for t in tours %}
+    <tr>
+      <td>{{ t.tour_id }}</td>
+      <td>{{ t.site_name }}</td>
+      <td>{{ t.tour_name }}</td>
+      <td>{{ t.price }}</td>
+      <td>{{ t.available_dates }}</td>
+      <td class="text-end">
+        {% if g.role == 'admin' %}
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('tour_edit', tour_id=t.tour_id) }}">Edit</a>
+          <form method="post" action="{{ url_for('tour_delete', tour_id=t.tour_id) }}" class="d-inline"
+                onsubmit="return confirm('Delete this tour?');">
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="text-center">No tours yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

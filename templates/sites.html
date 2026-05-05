@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">Sites</h1>
+<table class="table table-striped bg-white">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Location</th><th>Description</th><th style="width:160px;"></th></tr>
+  </thead>
+  <tbody>
+    {% for s in sites %}
+    <tr>
+      <td>{{ s.site_id }}</td>
+      <td>{{ s.name }}</td>
+      <td>{{ s.location }}</td>
+      <td>{{ s.description }}</td>
+      <td class="text-end">
+        {% if g.role == 'admin' %}
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('site_edit', site_id=s.site_id) }}">Edit</a>
+          <form method="post" action="{{ url_for('site_delete', site_id=s.site_id) }}" class="d-inline"
+                onsubmit="return confirm('Delete this site?');">
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="text-center">No sites yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

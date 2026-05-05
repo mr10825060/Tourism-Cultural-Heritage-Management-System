@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3">{{ 'New Site' if mode=='create' else ('Edit Site #'+site.site_id|string) }}</h1>
+<form method="post" class="bg-white p-3 rounded">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">Name</label>
+      <input class="form-control" name="name" value="{{ site.name if site else '' }}" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Location</label>
+      <input class="form-control" name="location" value="{{ site.location if site else '' }}" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Description</label>
+      <input class="form-control" name="description" value="{{ site.description if site else '' }}">
+    </div>
+  </div>
+  <div class="mt-3">
+    <button class="btn btn-primary">Save</button>
+    <a class="btn btn-secondary" href="{{ url_for('sites_page') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>Feedback</h1>
+  {% if g.role == 'user' %}
+    <button class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#newFeedbackForm">+ New Feedback</button>
+  {% endif %}
+</div>
+
+{% if g.role == 'user' %}
+<div id="newFeedbackForm" class="collapse mb-3">
+  <div class="card card-body">
+    <form method="post">
+      <div class="row g-2">
+        <div class="col-md-3">
+          <select class="form-select" name="user_id" required>
+            <option value="">User...</option>
+            {% for u in user_opts %}<option value="{{ u.user_id }}">{{ u.name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" name="site_id" required>
+            <option value="">Site...</option>
+            {% for s in site_opts %}<option value="{{ s.site_id }}">{{ s.name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2"><input class="form-control" type="number" min="1" max="5" name="rating" placeholder="1-5" required></div>
+        <div class="col-md-4"><input class="form-control" name="comments" placeholder="Comments"></div>
+      </div>
+      <div class="mt-2"><button class="btn btn-success">Create</button></div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<table class="table table-striped bg-white">
+  <thead><tr><th>ID</th><th>User</th><th>Site</th><th>Rating</th><th>Comments</th><th style="width:120px;">Actions</th></tr></thead>
+  <tbody>
+  {% for f in feedback %}
+    <tr>
+      <td>{{ f.feedback_id }}</td>
+      <td>{{ f.user_name }}</td>
+      <td>{{ f.site_name }}</td>
+      <td>{{ f.rating }}</td>
+      <td>{{ f.comments }}</td>
+      <td class="text-end">
+        {% if g.role == 'admin' %}
+          <form method="post" action="{{ url_for('feedback_delete', feedback_id=f.feedback_id) }}"
+                onsubmit="return confirm('Delete this feedback?');">
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        {% else %}
+          <span class="text-muted">View only</span>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="text-center">No feedback yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
